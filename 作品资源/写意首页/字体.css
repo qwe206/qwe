@@ -1,0 +1,14 @@
+@font-face{font-family:zhi;src:url("fonts/zhi.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:ma;src:url("fonts/ma.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:wei;src:url("fonts/wei.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:song;src:url("fonts/song.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:hei;src:url("fonts/hei.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:eb;src:url("fonts/eb.woff2") format("woff2");font-weight:400 800;font-display:swap}
+
+:root {
+  --song: song, "Songti SC", SimSun, serif;
+  --body: var(--song);
+  --heading: zhi, var(--body);
+  --ui-font: hei, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --latin: eb, Georgia, serif;
+}

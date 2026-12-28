@@ -1,0 +1,132 @@
+<!doctype html>
+<meta charset="utf-8">
+<base href="../">
+<style>
+body{margin:0;overflow:hidden}
+img,canvas{position:absolute}
+img{right:0;top:0;width:31vw;transform-origin:99% 75%}
+@media(max-width:900px){img{width:clamp(0px,100vw - 290px,38vw)}}
+#fall{right:0;top:0;width:55vw;height:61vh}
+#bird{left:0;top:0;width:256px;height:256px}
+</style>
+<img src="写意首页/梅枝.png" alt="">
+<canvas id="fall"></canvas><canvas id="bird"></canvas>
+<script src="写意首页/家燕.js"></script>
+<script>
+const plum=document.querySelector('img'), bird=document.querySelector('#bird'), fall=document.querySelector('#fall')
+const wing=bird.getContext('2d'), ink=fall.getContext('2d')
+const reduced=matchMedia('(prefers-reduced-motion:reduce)')
+const {sin,cos,PI}=Math, rand=(a,b)=>a+(b-a)*Math.random()
+let w,h,branch,scale,anchor,ready=false
+function resize(){
+  w=innerWidth;h=innerHeight;branch=plum.offsetWidth
+  const d=Math.min(2,devicePixelRatio)
+  for(const layer of [bird,fall]){
+    layer.width=layer.offsetWidth*d;layer.height=layer.offsetHeight*d
+    layer.getContext('2d').scale(d,d)
+  }
+  const length=Math.max(380,Math.min(.8*h,.77*w))
+  anchor={x:.13*w+.035*length,y:.51*Math.max(530,h)-length*.418}
+  scale=Math.min(.77,Math.max(.32,w/2100),h/1020)
+}
+resize()
+addEventListener('resize',resize)
+Promise.all(swallowArt.map(im=>im.decode())).then(()=>ready=true).catch(()=>bird.hidden=true)
+
+let t=0,prev=0,raf=0,visit=3.45,stay=3.6,wind=1.55,shook=-20,petals=[]
+function shake(){
+  shook=t
+  wind=t+rand(9,16)
+  if(!branch)return
+  // 花簇沿原图分布，近梢先落。
+  const clusters=[[.12,.159],[.235,.134],[.46,.17],[.83,.11],[.93,.094]]
+  petals=clusters.map(([x,y],i)=>({
+    x,y,start:t+.1+i*rand(.09,.22),phase:rand(0,6.28),
+    size:rand(.75,1.25),speed:rand(.8,1.2)
+  }))
+}
+function breeze(){
+  if(t>=wind)shake()
+  const age=t-shook
+  const sway=.004*sin(1.65*t)+.039*sin(age*13)*Math.exp(-2.15*age)
+  plum.style.transform='rotate('+sway+'rad)'
+  if(!petals.length)return
+  ink.clearRect(0,0,w,h)
+  petals=petals.filter(p=>(t-p.start)*p.speed<4.8)
+  for(const p of petals){
+    const a=(t-p.start)*p.speed
+    if(a<0)continue
+    const theta=a*2.55+p.phase
+    const x=fall.clientWidth-branch*(1-p.x)+scale*(31*(sin(theta)-sin(p.phase))-48*a)
+    const y=branch*p.y+scale*(43*a+12*a*a+9*sin(2*a))
+    ink.save()
+    ink.translate(x,y);ink.rotate(theta*.83)
+    ink.scale(scale*p.size,scale*p.size*(.27+.73*Math.abs(cos(theta))))
+    ink.globalAlpha=Math.min(1,a*7,(4.8-a)/2)*.86
+    ink.beginPath();ink.moveTo(-10,0)
+    ink.bezierCurveTo(-2,-8,12,-7,9,0)
+    ink.bezierCurveTo(6,6,1,7,-10,0)
+    ink.fillStyle='#d77d68';ink.fill()
+    ink.restore()
+  }
+}
+function visitor(){
+  if(!ready||t<visit)return
+  const age=t-visit
+  const perch=w>900 && h>540
+  const incoming=perch?2.55:3.2
+  const rest=perch?stay:0
+  const out=perch?1.28:0
+  if(age>incoming+rest+out){
+    bird.style.visibility='hidden'
+    visit=t+rand(17,31);stay=rand(2.8,5.4)
+    return
+  }
+  bird.style.visibility='visible'
+  const pose={dir:-1,size:scale,x:128,y:128}
+  let x=anchor.x,y=anchor.y
+  if(age<incoming){
+    const u=age/incoming
+    const v=perch?u*(1+u-u*u):u
+    x=w+160*scale+((perch?anchor.x:-160*scale)-w-160*scale)*v
+    y=perch?anchor.y+(1-v)*h*.105-h*.086*sin(PI*v)+h*.022*sin(2*PI*v)
+           :h*(.24-.12*sin(PI*v))
+    pose.spread=perch?Math.min(1,(1-u)*8):1
+    pose.heading=-1.46+.28*cos(PI*v)
+    pose.bank=.29*sin(PI*3*v)
+    pose.beat=age*22+1.1*sin(9*u)
+    if(age>.57&&age<1.1&&t-shook>2.5)shake()
+  }else if(age<incoming+rest){
+    const a=age-incoming
+    pose.look=.58*sin(3.6*a)*sin(PI*a/rest)
+    pose.blink=a>1.13&&a<1.23
+    pose.lift=Math.max(0,1-Math.abs(a-.37)*6)
+  }else{
+    const u=(age-incoming-rest)/out
+    x-=(anchor.x+160*scale)*u*u
+    y+=h*(.27*u*u-.039*sin(PI*u))
+    pose.spread=Math.min(1,u*6)
+    pose.heading=-1.13-.94*u
+    pose.bank=-.35*sin(PI*u)
+    pose.beat=u*out*24
+  }
+  bird.style.transform='translate('+(x-128)+'px,'+(y-128)+'px)'
+  wing.clearRect(0,0,256,256)
+  paintSwallow(wing,pose,t)
+}
+function frame(now){
+  if(prev)t+=Math.min(.08,(now-prev)/1000)
+  prev=now
+  breeze();visitor()
+  raf=requestAnimationFrame(frame)
+}
+function reset(){
+  cancelAnimationFrame(raf);prev=0
+  bird.style.visibility='hidden';plum.style.transform=''
+  ink.clearRect(0,0,w,h)
+  if(!reduced.matches&&!document.hidden)raf=requestAnimationFrame(frame)
+}
+reduced.addEventListener('change',reset)
+document.addEventListener('visibilitychange',reset)
+reset()
+</script>

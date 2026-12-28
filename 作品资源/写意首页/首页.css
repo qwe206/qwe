@@ -1,0 +1,183 @@
+@import url("字体.css");
+* { box-sizing:border-box }
+body {
+  margin:0;
+  height:100vh;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  background:#fcf7f2 url(纸.png);
+}
+#book {
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  background:rgba(221,192,144,.065);
+  pointer-events:none;
+}
+main {
+  position:relative;
+  width:min(100vw,177.683vh);
+  aspect-ratio:1672/941;
+}
+button {
+  border:0;
+  padding:0;
+  background:none;
+  cursor:pointer;
+  touch-action:manipulation;
+}
+button:focus-visible { outline:2px solid #a32b19; outline-offset:2px }
+img { display:block; width:100%; user-select:none; pointer-events:none }
+h1,section,#enter { position:absolute; margin:0 }
+/* 原稿右侧留白较多，按墨迹中心对齐。纸底提亮后只保留深于背景的部分。 */
+h1 {
+  left:35.93%;
+  top:0;
+  width:29.25%;
+  height:16.15%;
+  mix-blend-mode:darken;
+  pointer-events:none;
+}
+h1 img, h1 canvas {
+  position:absolute;
+  top:50%;
+  height:auto;
+  transform:translateY(-48.5%);
+}
+h1 canvas {
+  left:-36.8324%;
+  width:173.6648%;
+}
+h1 img {
+  filter:url(#ink);
+  /* 避开缩放后滤镜在纸张边缘产生的半透明像素，只裁留白。 */
+  clip-path:inset(6% 1%);
+  animation:inkFallback .45s 2.2s backwards;
+}
+@keyframes inkFallback { from {opacity:0} }
+h1.ready img { animation:none }
+section {
+  left:2.8708%;
+  right:2.6914%;
+  top:16.153%;
+  height:72.051%;
+  display:grid;
+  grid-template-columns:repeat(9,1fr);
+  column-gap:calc(100% * 1.625 / 1579);
+}
+.scroll {
+  position:relative;
+  filter:drop-shadow(0 .19vw .22vw rgba(89,54,22,.15));
+  transition:transform .55s cubic-bezier(.2,.68,.28,1);
+}
+.sheet {
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+  height:95.7227%;
+}
+.sheet > img:first-child { height:100%; clip-path:url(#silk) }
+.rod {
+  clip-path:inset(0 2% 52% round 4% / 16%);
+  position:absolute;
+  left:0;
+  top:95.7227%;
+  height:4.2773%;
+}
+.red {
+  position:absolute;
+  top:16.64099%;
+  left:var(--x);
+  width:36.78161%;
+  height:9.245%;
+  opacity:0;
+  transition:opacity .32s;
+}
+.scroll[aria-pressed=true] .red,.scroll:focus-visible .red { opacity:1 }
+@media (hover:hover) {
+  .scroll:hover,.scroll:focus-visible { transform:translateY(-1%) }
+  .scroll:hover .red { opacity:1 }
+  #enter:hover { transform:translateY(-3%); filter:saturate(1.18) }
+}
+#enter {
+  clip-path:polygon(11% 6%,89% 6%,93% 12%,94% 21%,98% 31%,99% 50%,98% 69%,94% 79%,93% 88%,89% 93%,11% 93%,7% 88%,6% 79%,2% 69%,1% 50%,2% 31%,6% 21%,7% 12%);
+  top:90.8608%;
+  left:41.6268%;
+  width:16.7464%;
+  transition:transform .4s,filter .4s;
+}
+#last { position:absolute; left:56.07143%; top:20.5882%; width:12.85714% }
+#viewer,iframe { position:fixed; inset:0; width:100%; height:100%; border:0; background:#faf5ec }
+#back {
+  position:absolute;
+  z-index:1;
+  right:3%;
+  top:4%;
+  color:#42372d;
+  background:#fffaf0d9;
+  font:18px var(--ui-font);
+  letter-spacing:.12em;
+  padding:9px 14px;
+  transition:opacity .4s;
+}
+#back:hover { color:#a32b19 }
+#swallow {
+  position:fixed;
+  inset:0;
+  margin:auto;
+  width:min(100vw,177.683vh);
+  height:min(100vh,56.28vw);
+}
+#swallow { pointer-events:none }
+@media (prefers-reduced-motion:reduce) {
+  *, #enter, .scroll, .red { animation:none; transition:none }
+}
+
+.scroll { touch-action:none; user-select:none; cursor:grab }
+#compose,#collect {
+  position:absolute; color:#973525; font:clamp(15px,1.23vw,23px) var(--ui-font);
+  letter-spacing:.16em; background:#fff8ebc9; border:1px solid currentColor;
+  outline:1px solid #97352580; outline-offset:2px;
+}
+#compose { right:4%; bottom:2%; writing-mode:vertical-rl; padding:.32em .18em .16em }
+#artActions:not([hidden]) {
+  position:absolute;right:3%;bottom:5%;z-index:1;
+  display:flex;align-items:center;gap:16px;
+}
+#artActions button {
+  position:static;padding:.55em .85em;white-space:nowrap;
+  font:clamp(14px,1.23vw,21px) var(--ui-font);letter-spacing:.08em;
+}
+#explain {background:#963323;color:#fff7e9;border:1px solid #963323}
+#explain:hover {background:#792619}
+#compose:hover,#collect:hover { background:#963323; color:#fff7e9 }
+#brush { display:none; position:fixed; width:clamp(42px,4vw,76px); transform:translate(-50%,-55%); z-index:6 }
+.carrying #brush { display:block }
+.carrying #viewer { pointer-events:none }
+.carrying, .carrying .scroll { cursor:grabbing }
+@media (prefers-reduced-motion:no-preference) {
+  #viewer:not([hidden]) { animation:enterPaper .42s ease-out }
+  @keyframes enterPaper { from {opacity:0} }
+}
+
+
+
+/* 首页与单字动画共用的导航 */
+#back, #artActions #explain {font-family:var(--ui-font);font-weight:500}
+#compose, #artActions #collect {font-family:var(--ui-font);font-size:clamp(16px,1.25vw,22px)}
+/* 与 scenery() 的 1672 × 941 坐标一致，首帧绘制完成后交给画布。 */
+.first-scene #swallow{
+  background:url(梅枝.png) right top / 27.93% 16.58% no-repeat,
+             url(湖石.png) left bottom / 21.75% 19.32% no-repeat;
+}
+.first-scene main{visibility:hidden}
+.unrolling #book{opacity:var(--book-fade,0)}
+.unrolling h1:not(.ready),.unrolling .scroll:not([data-rolling]){visibility:hidden}
+.unrolling #compose,.unrolling #enter{opacity:var(--actions,0)}
+.unrolling .scroll{transform-origin:50% 1%;transform:rotate(var(--swing));opacity:var(--show);transition:none}
+.unrolling .sheet{clip-path:inset(0 0 var(--cut))}
+.unrolling .sheet:after{content:'';position:absolute;inset:auto 2% var(--cut);height:7%;opacity:var(--curl);background:linear-gradient(transparent,#67432324 58%,#fffbebb0 88%,#412b1a55)}
+.unrolling .rod{top:var(--edge);filter:brightness(var(--shine)) drop-shadow(0 3px 2px #6f402a38)}
+#skipOpening{position:fixed;bottom:2.6%;right:10%;z-index:4;font:14px var(--song);color:#724e39;letter-spacing:.14em;padding:.5em 1em;background:#fcf7efec;border-bottom:1px solid #ac826c}

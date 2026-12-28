@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>一笔之间 · 汉字笔画的水墨交互实验</title>
+<link rel="stylesheet" href="../写意首页/字体.css">
+<style>
+@font-face{font-family:YibiKai;src:url(fonts/yibikai.woff2) format('woff2');font-display:swap}
+*{box-sizing:border-box}body{margin:0;color:#302f29;background:#f6eee3 url(assets/paper.jpg);font-family:var(--body)}button,input{font:inherit}button{cursor:pointer;color:inherit;background:none;border:0}button:hover,button:focus-visible{color:#984333}header{position:relative;z-index:3;height:66px;padding:0 4vw;display:flex;align-items:center;gap:24px}header strong{font-size:22px;letter-spacing:.14em;margin-right:auto}header button{font-size:15px}main{height:calc(100svh - 66px);position:relative;overflow:hidden}[hidden]{display:none!important}.intro{position:absolute;left:21%;top:7%;pointer-events:none}.intro h1{font-size:clamp(56px,7vw,112px);letter-spacing:.09em;font-weight:500;margin:0}.seal{display:inline-block;background:#95483a;color:#fff4df;font:14px var(--body);padding:4px;writing-mode:vertical;vertical-align:middle;transform:rotate(-4deg)}.intro p{letter-spacing:.22em}.hint{font-size:14px;margin-top:6vh;color:#626057}#field{position:absolute;inset:40% 0 0;background:linear-gradient(0deg,#4e564c66,transparent 55%);isolation:isolate}.glyph{position:absolute;padding:0;line-height:1;will-change:transform;font-family:var(--body)}.glyph:focus-visible{outline:1px solid}.glyph:hover{color:#843f32!important}.stage{height:calc(100% - 94px);display:grid;place-items:center;position:relative}.stage aside{position:absolute;left:8%;top:34%;border-right:1px solid #aa9f8966;padding-right:3vw;text-align:center}.stage aside b{font-size:clamp(40px,6vw,94px)}.stage aside p{letter-spacing:.18em}.frames{position:relative;width:min(64vw,850px);height:72%;margin-left:12vw}.frames img{position:absolute;width:100%;height:100%;object-fit:contain}.bar{min-height:80px;border-top:1px solid #847c6644;margin:0 5%;display:flex;gap:16px;align-items:center;justify-content:center;flex-wrap:wrap}.bar input{flex:1;accent-color:#596b58}.action{border:1px solid #657564;padding:9px 18px;border-radius:3px}.roll{height:100%;display:flex;flex-direction:column;justify-content:center}.roll canvas{width:100%;height:auto;max-height:72%;object-fit:contain}.roll .bar{justify-content:space-between}.roll small{letter-spacing:.1em}dialog{background:#f5eee2 url(assets/paper.jpg);color:inherit;border:1px solid #918977;padding:28px;max-width:min(400px,90vw);line-height:1.8}dialog::backdrop{background:#39392f55}@media(max-width:620px){header{gap:8px;height:54px}.intro{left:9%;top:9%}main{height:calc(100svh - 54px)}.bar{gap:8px}.stage{height:calc(100% - 130px)}.bar input{min-width:35%}.stage aside{top:7%}.frames{width:90%;margin:0}.roll canvas{min-height:240px}.hint{margin-top:4vh}}
+#field{width:100%;height:60%;touch-action:none}.intro{z-index:1;pointer-events:auto}.intro .action{background:#f8f1e6;margin:6px 0;font-size:17px}.hint{margin-top:3vh}.stage aside{left:3%;width:17%;padding:0 2% 0 0}.keys{display:flex;gap:7px;justify-content:center;flex-wrap:wrap}.keys button{border:1px solid #746a564d;border-radius:4px;background:#f7f1e5;box-shadow:0 2px 0 #c6bdac;font-size:22px;min-width:38px;padding:5px}.keys button[aria-pressed=true]{background:#515f53;color:white}.stage .keys{display:grid;grid-template-columns:repeat(3,1fr)}.stage .keys button{min-width:0}.frames{width:74%;height:85%;margin-left:18%}.roll{align-items:center;gap:12px}.roll canvas{width:min(94vw,calc((100svh - 265px)*2.22));height:auto;min-height:0;max-height:none;touch-action:none;cursor:grab;outline:1px solid #81725b38}.roll .bar{width:94%;gap:8px}.roll .bar input{flex:0 1 140px;min-width:60px}.roll .keys button{touch-action:none;cursor:grab}.roll p{margin:0;font-size:14px;color:#635e54}.ghost{position:fixed;pointer-events:none;font:44px var(--body);color:#343e35;transform:translate(-50%,-50%);z-index:9}@media(max-width:620px){.stage aside{top:5%;width:25%}.stage .keys{gap:3px}.stage .keys button{font-size:17px;padding:3px}.frames{margin-left:24%;width:75%}.roll .keys{padding:0 12px}.roll .bar{justify-content:center}.intro h1{font-size:50px}.intro .hint{margin:8px 0}}.sheet{position:fixed;inset:auto 3vw 80px auto;margin:0;padding:16px 20px;background:#faf4ea;color:#30382e;border:1px solid #a79f8b;border-radius:5px;box-shadow:0 6px 24px #443c2722}.sheet label{display:flex;align-items:center;gap:8px;margin:12px 0}.sheet output{width:4ch;text-align:right}.sheet input{accent-color:#596b58;width:100px}.sheet button{padding:5px 8px}.sheet #remove{color:#934537}button:disabled{opacity:.45}.roll .bar{justify-content:center}@media(max-height:540px){#scrollPage{overflow:auto}.roll{height:auto;min-height:100%}}#detail{overflow:auto}.folio{margin:0 4vw;min-height:370px;height:calc(100% - 84px);display:grid;grid-template-columns:74px minmax(180px,23%) minmax(0,1fr);border-block:3px double #978b7266}.index-leaf,.entry-leaf{border-right:1px solid #978b7250}.index-leaf{display:flex;align-items:center;flex-direction:column;justify-content:center;gap:12px}.index-leaf h2,.entry-leaf h3{font:16px var(--body);color:#8c4939;letter-spacing:.16em;margin:0}.index-leaf #choices{display:grid;grid-template-columns:1fr;gap:1px}.index-leaf button{font-size:20px;width:42px;padding:2px 0}.index-leaf button[aria-pressed=true]{background:#834738;color:#fff5df}.entry-leaf{align-self:stretch;display:flex;flex-direction:column;justify-content:center;padding:20px clamp(14px,2.3vw,40px)}.headword{display:flex;align-items:baseline;gap:12px}.headword b{font-weight:400;font-size:clamp(60px,6vw,100px)}.headword span{font-family:Georgia,serif;font-style:italic;color:#716955}.entry-leaf h3{margin-top:18px}.entry-leaf p{font:17px/1.75 var(--body);margin:5px 0}.entry-leaf a{margin-top:20px;font-size:13px;color:#706854;text-underline-offset:4px}.moving-leaf{min-width:0;display:grid;grid-template-rows:minmax(0,1fr) auto auto auto;justify-items:center;padding:2.5vh 2vw}.moving-leaf canvas{width:100%;height:100%;min-height:0}.passages{display:flex;border-block:1px solid #968a7455}.passages button{padding:8px 20px;color:#716955}.passages button[aria-pressed=true]{color:#8a4031;box-shadow:inset 0 -2px #8a4031}.moving-leaf p{line-height:1.6;text-align:center;margin:10px 0;min-height:2em}#detail .bar{border:0}
+.deconstruct-bar{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:8px}
+.parts{display:flex;gap:4px;flex-wrap:wrap;justify-content:center}
+.parts button,.bone-toggle{font-size:13px;padding:4px 10px;border:1px solid #968a7466;border-radius:2px;color:#585346;background:#f8f4ea;transition:background .15s,color .15s,border-color .15s}
+.parts button:hover,.bone-toggle:hover{border-color:#8a4031;color:#8a4031}
+.parts button[aria-pressed=true]{background:#8a4031;border-color:#8a4031;color:#fff7e8}
+.bone-toggle[aria-pressed=true]{background:#3c493e;border-color:#3c493e;color:#f8f4ea}
+.lineage{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:14px 0 4px;padding:8px 0;border-block:1px solid #978b7244;font-size:12px;color:#746c5c;letter-spacing:.08em}
+.lineage span{transition:color .2s}
+.lineage span.active{color:#8a4031;font-weight:600}
+.lineage i{font-style:normal;opacity:.45}
+.caption-actions{display:flex;align-items:center;gap:14px}
+.caption-actions button[aria-pressed=true]{color:#8a4031;font-weight:600}
+
+.prologue{position:fixed;inset:0;z-index:40;background:#f6f0e7 url(assets/paper.jpg);display:grid;place-items:center;transition:opacity .55s cubic-bezier(.22,1,.36,1),visibility 0s .55s;overflow:hidden}
+.prologue.done{opacity:0;visibility:hidden;pointer-events:none}
+.prologue canvas{position:absolute;inset:0;width:100%;height:100%}
+.prologue-copy{position:relative;z-index:2;text-align:center;pointer-events:none;padding:0 6vw;margin-top:58vh}
+.prologue-copy p{margin:0;font-size:clamp(20px,2.5vw,30px);letter-spacing:.38em;padding-left:.38em;color:#222823;text-shadow:0 2px 18px rgba(246,240,231,.96),0 0 8px rgba(246,240,231,.92);opacity:0;filter:blur(6px);transform:translateY(12px);transition:opacity .65s cubic-bezier(.22,1,.36,1),transform .65s cubic-bezier(.22,1,.36,1),filter .65s ease,letter-spacing .75s cubic-bezier(.22,1,.36,1)}
+.prologue-copy p.show{opacity:1;filter:blur(0);transform:translateY(0);letter-spacing:.26em;padding-left:.26em}
+.prologue-copy small{display:block;margin-top:10px;font-size:13px;letter-spacing:.28em;padding-left:.28em;color:#6c6354;text-shadow:0 1px 12px rgba(246,240,231,.96);opacity:0;transform:translateY(6px);transition:opacity .6s ease .12s,transform .6s ease .12s}
+.prologue-copy small.show{opacity:1;transform:translateY(0)}
+#skipPrologue{position:absolute;top:24px;right:4.5vw;z-index:3;font-size:13px;letter-spacing:.16em;color:#625b4d;border:1px solid #978b7266;background:#f7f2e8cc;padding:6px 14px;border-radius:2px;transition:color .2s,border-color .2s,background .2s}
+#skipPrologue:hover{color:#8a4031;border-color:#8a4031;background:#faf6ee}
+.home-ink-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+#home{position:relative;overflow:hidden}
+#home .intro,#home .matrix{position:relative;z-index:2;will-change:transform}
+.title-lockup{display:inline-flex;align-items:center;justify-content:center;gap:14px}
+.title-seal{display:inline-flex;align-items:center;justify-content:center;width:28px;height:52px;background:#9c3626;color:#f9f1e2;font:500 13px/1.15 var(--body);writing-mode:vertical-rl;letter-spacing:.12em;border-radius:2px;transform:rotate(-3deg);box-shadow:0 4px 14px -4px rgba(138,54,38,.38);user-select:none}
+#home.home-entering .intro h1{animation:homeTitleIn .85s cubic-bezier(.22,1,.36,1) both}
+#home.home-entering .intro .title-seal{animation:homeSealIn .7s cubic-bezier(.22,1,.36,1) .14s both}
+#home.home-entering .intro>p,#home.home-entering .intro .action{animation:homeFadeUp .75s cubic-bezier(.22,1,.36,1) .2s both}
+#home.home-entering .matrix button{animation:homeTileIn .68s cubic-bezier(.22,1,.36,1) var(--stagger,0ms) both}
+@keyframes homeTitleIn{from{opacity:0;transform:translateY(16px);letter-spacing:.28em;filter:blur(4px)}to{opacity:1;transform:translateY(0);letter-spacing:.16em;filter:blur(0)}}
+@keyframes homeSealIn{from{opacity:0;transform:scale(1.65) rotate(-14deg)}to{opacity:1;transform:scale(1) rotate(-3deg)}}
+@keyframes homeFadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes homeTileIn{from{opacity:0;transform:translateY(18px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
+.matrix button::before,.matrix button::after{content:'';position:absolute;width:8px;height:8px;border-color:transparent;border-style:solid;pointer-events:none;transition:border-color .25s ease,transform .28s cubic-bezier(.22,1,.36,1)}
+.matrix button::before{top:4px;left:4px;border-width:1.5px 0 0 1.5px;transform:translate(-3px,-3px)}
+.matrix button::after{right:4px;bottom:4px;border-width:0 1.5px 1.5px 0;transform:translate(3px,3px)}
+.matrix button:hover::before,.matrix button:focus-visible::before,.matrix button:hover::after,.matrix button:focus-visible::after{border-color:#98392a;transform:translate(0,0)}
+.matrix button{transition:opacity .25s,border-color .25s,transform .32s cubic-bezier(.22,1,.36,1),background .25s,box-shadow .32s cubic-bezier(.22,1,.36,1)}
+.matrix button img{transition:opacity .32s ease,transform .38s cubic-bezier(.22,1,.36,1)}
+.matrix button:hover,.matrix button:focus-visible{box-shadow:0 12px 26px -12px rgba(48,38,24,.22);transform:translateY(-5px)}
+.matrix button:hover img,.matrix button:focus-visible img{opacity:.26;transform:scale(1.08)}
+@media(prefers-reduced-motion:reduce){#home.home-entering .intro h1,#home.home-entering .intro .title-seal,#home.home-entering .intro>p,#home.home-entering .intro .action,#home.home-entering .matrix button{animation:none}}
+@media(max-width:700px){.folio{margin:0 3vw;height:auto;min-height:0;grid-template-columns:46px 1fr}.index-leaf{grid-row:span 2;justify-content:flex-start;padding-top:20px}.entry-leaf{border:0;padding:12px 16px;display:grid;grid-template-columns:48px 1fr;gap:5px}.headword{grid-column:span 2}.headword b{font-size:44px}.entry-leaf h3{margin:5px 0}.entry-leaf p{margin:0;font-size:15px}.entry-leaf a{grid-column:span 2;margin:3px 0}.moving-leaf{grid-column:2;padding:0 8px;grid-template-rows:clamp(170px,32svh,320px) auto auto auto}.moving-leaf p{font-size:14px}.passages button{padding:6px 12px}#detail .bar{padding:12px 0}}
+/* Homepage composition */
+body{background-color:#f6f0e7}
+header{padding:0 4.5vw;height:74px}
+header strong{font-size:21px;font-weight:400}
+#home{height:calc(100svh - 74px);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:clamp(22px,4vh,44px);padding:0 4vw}
+#home .intro{position:static;text-align:center;pointer-events:auto}
+#home .intro h1{font-size:clamp(54px,6.5vw,98px);letter-spacing:.16em;padding-left:.16em;line-height:1.25;font-weight:400}
+#home .intro>p:first-of-type{font-size:17px;letter-spacing:.3em;margin:10px 0 16px;color:#5a594e}
+#home .intro .hint{font-size:13px;letter-spacing:.14em;color:#746e61;margin:0;min-height:1.6em;transition:color .2s}
+#home .intro .action{margin-top:16px;padding:9px 0 10px;min-width:126px;background:transparent;border:0;border-bottom:1px solid #8e8875;border-radius:0;font-size:16px;letter-spacing:.13em;transition:color .2s,border-color .2s}
+#home .intro .action span{margin-left:18px;display:inline-block;transition:transform .2s}
+#home .intro .action:hover span{transform:translate(3px,-3px)}
+.matrix{display:grid;grid-template-columns:repeat(9,minmax(64px,92px));gap:10px;width:min(92vw,920px);justify-content:center}
+.matrix button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:18px 6px 14px;border:1px solid #968a7444;background:#faf6ee88;transition:opacity .25s,border-color .25s,transform .25s,background .25s}
+.matrix button img{position:absolute;inset:12% 14% 26%;width:72%;height:62%;object-fit:contain;opacity:.07;pointer-events:none;transition:opacity .25s}
+.matrix button b{position:relative;font-size:clamp(30px,3vw,42px);font-weight:400;line-height:1}
+.matrix button span{position:relative;font-size:12px;letter-spacing:.14em;color:#716955}
+.matrix:hover button:not(:hover),.matrix:focus-within button:not(:focus-visible):not(:hover){opacity:.42}
+.matrix button:hover,.matrix button:focus-visible{opacity:1;border-color:#8a4031;background:#faf5eb;transform:translateY(-3px);color:#8a4031}
+.matrix button:hover img,.matrix button:focus-visible img{opacity:.22}
+.poem-preview{font:15px var(--body);letter-spacing:.12em;color:#5a4d3f}
+.theme-presets{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.theme-presets span{font-size:12px;color:#756e60}
+@media(max-width:760px){
+ .matrix{grid-template-columns:repeat(3,minmax(76px,110px));gap:8px}
+ .matrix button{padding:12px 4px 10px}
+}
+@media(max-width:620px){
+ header{height:60px;padding:0 5vw}
+ header strong{font-size:18px}
+ header button{font-size:13px}
+ #home{height:calc(100svh - 60px);gap:18px}
+ #home .intro h1{font-size:clamp(46px,11vw,68px)}
+ #home .intro>p:first-of-type{font-size:14px;margin:8px 0 12px}
+}
+[data-reset]{font-size:13px;color:#6b735e;text-decoration:underline;text-underline-offset:3px}.sheet{max-width:calc(100vw - 24px)}@media(max-width:480px){.sheet{right:12px;padding:12px}.sheet label{gap:5px}.sheet input{width:85px}}.layer-controls{display:flex;gap:8px;margin-bottom:8px}.layer-controls button{border:1px solid #a79f8b;border-radius:3px}
+/* Scroll toolbar */
+#scrollPage{overflow:auto}
+.roll{height:auto;min-height:100%;padding:12px 0 16px}
+.roll .scroll-tools{
+ --tool-paper:#f4ede0;
+ min-height:0; margin:0; padding:12px 0 0; width:94%;
+ justify-content:center; gap:8px 0; color:#363e33;
+ font-size:14px;
+}
+.tool-group{display:flex;align-items:center;gap:4px;padding:0 9px}
+.tool-group+.tool-group{border-left:1px solid #978b7250}
+.scroll-tools svg{width:18px;height:18px;flex:none}
+.scroll-tools button{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:36px;border-radius:4px;padding:0 8px}
+.scroll-tools .icon-tool{width:36px;padding:0;text-decoration:none}
+.scroll-tools button:hover:not(:disabled){background:#5c6e5512}
+.scroll-tools button:focus-visible{outline:2px solid #73836e;outline-offset:2px}
+.scroll-tools button:disabled{opacity:.36;cursor:default}
+.scroll-tools #size{width:clamp(60px,9vw,128px);min-width:0;flex:none;margin:0 3px}
+.scroll-tools #clearScroll{margin-left:5px;color:#784d3f}
+.scroll-tools #count{color:#6d695c;letter-spacing:.04em;white-space:nowrap;margin-right:6px}
+.scroll-tools .save-tool{background:#475947;color:#fff9eb;padding:0 12px}
+.scroll-tools .save-tool:hover:not(:disabled){background:#354634;color:#fff9eb}
+@media(max-width:700px){
+ .tool-group{padding:0 5px}
+ .scroll-tools .scroll-actions{width:100%;justify-content:center;border-left:0;padding-top:6px}
+ .scroll-tools .size-tools label{font-size:13px}
+}
+
+.ui-icon{width:19px;height:19px;flex:none;vertical-align:middle}
+.ui-button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:38px;min-height:38px;padding:0 7px;border-radius:4px}
+.ui-button:hover:not(:disabled){background:#5c6e5512}
+.ui-button:focus-visible{outline:2px solid #73836e;outline-offset:2px}
+header{gap:12px}
+#viewCount{font:12px/1.2 Georgia,serif}
+#viewCount:empty{display:none}
+#home .intro #look,#add,#remove,.layer-controls button{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+#play .pause-icon,#play[data-playing="true"] .play-icon{display:none}
+#play[data-playing="true"] .pause-icon{display:block}
+#detail .bar #time{min-width:7ch;font-variant-numeric:tabular-nums}
+.sheet label .ui-button{text-decoration:none;padding:0}
+.sheet button[data-reset] .ui-icon{width:16px;height:16px}
+#info .dialog-close{position:absolute;top:8px;right:8px}
+@media(max-width:480px){header{gap:4px}#detail .bar{gap:7px}#detail .bar #seek{min-width:16%}#detail .bar #add{padding:8px}}
+#toast{position:fixed;left:50%;bottom:28px;z-index:20;display:flex;align-items:center;gap:14px;padding:10px 12px 10px 18px;background:#33402f;color:#fbf3e4;border-radius:4px;box-shadow:0 8px 28px #2a2a1f33;font-size:15px;letter-spacing:.06em;opacity:0;visibility:hidden;transform:translate(-50%,10px);transition:opacity .25s,transform .25s,visibility 0s .25s}
+#toast.show{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .25s,transform .25s}
+#toast button{color:#f3d9b8;padding:4px 8px;border-radius:3px;text-decoration:underline;text-underline-offset:4px}
+#toast button:hover,#toast button:focus-visible{color:#fff;background:#ffffff1a}
+#viewCount.bump{animation:bump .6s ease}
+@keyframes bump{0%{transform:scale(1)}35%{transform:scale(1.6);color:#a3392c}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){#toast,#toast.show{transition:none}#viewCount.bump{animation:none}}
+main{height:calc(100svh - 74px)}
+/* Answer-defense revision: a readable desk around an ink-led canvas. */
+body{background:#f7f4ec;color:#282e29}::selection{background:#d9c3a3;color:#222820}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #914d38;outline-offset:4px}
+header{border-bottom:1px solid #b8b1a0}header strong{font-size:24px}
+.entry-leaf .source-note{font:12px/1.7 'Microsoft YaHei',sans-serif;color:#656052;margin-top:20px}
+.folio{border-block:1px solid #aaa18b}.passages button{font-size:17px;min-height:44px}
+.moving-leaf p{max-width:44em;font-size:17px}.entry-leaf p{line-height:1.9}
+#scrollPage{height:calc(100svh - 74px);overflow:auto;padding:0 3vw 20px;font-family:'Microsoft YaHei',sans-serif}
+.studio-heading{display:flex;align-items:center;justify-content:space-between;padding:24px 0 20px;gap:20px}
+.studio-heading h1{font:32px var(--body);margin:0 0 8px}.studio-heading p{font-size:13px;color:#605e52;margin:0}
+.studio{display:grid;grid-template-columns:72px minmax(0,1fr) 286px;gap:26px;align-items:start}
+.material-rail h2,.inspector h2{font:22px var(--body);margin:0 0 12px}.material-rail p{font-size:12px;line-height:1.7;color:#626151}
+.material-rail .keys{display:grid;grid-template-columns:1fr;gap:6px}.material-rail .keys button{font:27px var(--body);box-shadow:none;border-radius:0;background:transparent;padding:7px;min-height:42px}
+.material-rail .keys button:hover{background:#e6e0d2;border-color:#655c49}
+.canvas-desk{min-width:0;align-self:center}.canvas-caption,.canvas-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:12px;color:#585d50;padding:12px 0}
+.canvas-caption button,.canvas-footer button{text-decoration:underline;text-underline-offset:4px;min-height:36px}
+#painting{display:block;width:100%;height:auto;outline:1px solid #c9c1af;touch-action:none;cursor:grab;background:#f8f5ed}
+.desk-note{font-size:12px;line-height:1.8;color:#636151;margin:0}
+.inspector{border-left:1px solid #c6beae;padding-left:22px}.inspector>p{font-size:12px;line-height:1.8;color:#605e51;margin:0 0 20px;min-height:40px}
+.inspector label{display:grid;grid-template-columns:76px minmax(0,1fr) 45px;gap:7px;align-items:center;font-size:13px;margin:19px 0}
+.inspector input{width:100%;min-width:0;accent-color:#394a3c;cursor:pointer}.inspector output{text-align:right;font-size:12px;font-variant-numeric:tabular-nums}
+.inspector label .ui-button{display:none}.inspector .depth-field{display:block}.inspector select{display:block;width:100%;margin-top:10px;padding:10px 6px;border:1px solid #a8a08d;background:#f5f1e7;color:#30382e;font:13px 'Microsoft YaHei',sans-serif}
+.inspector .layer-controls{display:flex;flex-wrap:wrap;margin-top:16px}.layer-controls button{display:flex;align-items:center;gap:5px;min-height:36px;padding:6px;font-size:12px}
+.control-group{margin:16px 0}
+.control-title{display:block;font-size:13px;margin-bottom:8px;color:#30382e}
+.segmented{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border:1px solid #a8a08d;background:#f5f1e7}
+.segmented button{padding:7px 4px;font-size:13px;border-right:1px solid #c6beae;color:#4a4e44;transition:background .15s,color .15s}
+.segmented button:last-child{border-right:0}
+.segmented button:hover:not(:disabled){background:#e7e0d0;color:#282e29}
+.segmented button[aria-pressed=true]{background:#354634;color:#fff9eb}
+.segmented button:disabled{opacity:.4;cursor:default}
+.inspector #remove{font-size:12px;margin:10px 0 20px;color:#8c3525}.inspector .panel-note{border-top:1px solid #c6beae;padding-top:16px;font-size:12px;line-height:1.75;color:#636151}
+.studio-actions{display:flex;justify-content:space-between;gap:20px;border-top:1px solid #b8b1a0;margin-top:24px;padding-top:14px;font-size:13px}.studio-actions button{padding:11px 17px;min-height:42px}.studio-actions .save-tool{background:#354634;color:#fff9eb;border:0;border-radius:0}.studio-actions button:disabled{opacity:.45;cursor:default}
+@media(max-width:1050px){.studio{grid-template-columns:55px minmax(0,1fr) 245px;gap:16px}.inspector{padding-left:14px}.studio-heading h1{font-size:28px}}
+@media(max-width:760px){#scrollPage{height:calc(100svh - 60px);padding:0 5vw 24px}.studio-heading{padding-top:20px}.studio-heading p{line-height:1.8}.studio-heading h1{font-size:25px}.studio-heading .action{flex-shrink:0;white-space:nowrap;padding:9px 12px}main{height:calc(100svh - 60px)}.entry-leaf .source-note{grid-column:span 2;margin-top:8px}.studio{grid-template-columns:minmax(0,1fr);gap:12px}.material-rail{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.material-rail h2{margin:0}.material-rail p{display:none}.material-rail .keys{display:flex;flex-wrap:wrap;gap:6px}.material-rail .keys button{font-size:23px;min-width:36px}.canvas-desk{grid-row:2}.inspector{border-left:0;border-top:1px solid #c6beae;padding:20px 0 0;margin-top:10px}.inspector label{grid-template-columns:88px minmax(0,1fr) 48px}.studio-actions{position:static}.studio-actions button{padding:10px}.canvas-caption,.canvas-footer{font-size:11px}.passages button{padding:8px 10px}.moving-leaf p{font-size:14px}}
+/* Gallery visual overhaul: palettes (玄金 / 青绿 / 水墨) & dramatic atmosphere */
+.palette-switch{display:inline-flex;border:1px solid currentColor;border-color:rgba(151,139,114,.42);border-radius:2px;overflow:hidden;margin-right:4px}
+.palette-switch button{font-size:12px;letter-spacing:.12em;padding:5px 10px;opacity:.68;transition:background .2s,color .2s,opacity .2s}
+.palette-switch button:hover{opacity:1}
+.palette-switch button[aria-pressed=true]{opacity:1;background:#8a4031;color:#fff7e8}
+#ambientInk{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+header,main{position:relative;z-index:2}
+.hero-seal{position:absolute;left:50%;top:48%;width:min(68vh,560px);height:min(68vh,560px);object-fit:contain;transform:translate(-50%,-50%) scale(.86);opacity:0;pointer-events:none;z-index:0;transition:opacity .45s ease,transform .65s cubic-bezier(.22,1,.36,1)}
+.hero-seal.show{opacity:.14;transform:translate(-50%,-50%) scale(1)}
+#home .intro,#home .matrix{position:relative;z-index:2}
+.matrix{perspective:900px}
+.matrix button{backdrop-filter:blur(6px);box-shadow:0 4px 18px rgba(0,0,0,.04);transition:opacity .28s,border-color .28s,transform .32s cubic-bezier(.22,1,.36,1),background .28s,box-shadow .32s}
+.matrix button:hover,.matrix button:focus-visible{transform:translateY(-8px) scale(1.06);box-shadow:0 16px 34px rgba(142,54,38,.18)}
+/* Obsidian & Liquid Gold (玄金夜画) */
+body[data-palette="gold"]{background:radial-gradient(ellipse at 50% 24%,#1d201d 0%,#101211 58%,#090a0a 100%);color:#ece3cf}
+body[data-palette="gold"] header{border-bottom-color:rgba(218,191,132,.20)}
+body[data-palette="gold"] header strong{color:#f0d9a8;text-shadow:0 0 24px rgba(226,192,120,.25)}
+body[data-palette="gold"] .palette-switch{border-color:rgba(226,192,120,.32)}
+body[data-palette="gold"] .palette-switch button[aria-pressed=true]{background:#c94b34;color:#fff7e8}
+body[data-palette="gold"] #home .intro h1{color:#f4e3bc;text-shadow:0 0 42px rgba(226,192,120,.28)}
+body[data-palette="gold"] #home .intro>p:first-of-type{color:#c9bc9d}
+body[data-palette="gold"] #home .intro .hint{color:#a89b7e}
+body[data-palette="gold"] #home .intro .action{border-bottom-color:rgba(226,192,120,.55);color:#f0d9a8}
+body[data-palette="gold"] #home .intro .action:hover{border-bottom-color:#d95b43;color:#ff866e}
+body[data-palette="gold"] .matrix button{background:rgba(24,27,25,.66);border-color:rgba(226,192,120,.22);color:#efe4cc;box-shadow:0 8px 26px rgba(0,0,0,.38)}
+body[data-palette="gold"] .matrix button img{filter:invert(86%) sepia(24%) saturate(500%) hue-rotate(355deg) brightness(98%);opacity:.14}
+body[data-palette="gold"] .matrix button span{color:#afa387}
+body[data-palette="gold"] .matrix button:hover,body[data-palette="gold"] .matrix button:focus-visible{border-color:#e2c078;background:rgba(36,33,27,.88);color:#f6dfa8;box-shadow:0 16px 38px rgba(0,0,0,.6),0 0 24px rgba(226,192,120,.24)}
+body[data-palette="gold"] .matrix button:hover img{opacity:.30}
+body[data-palette="gold"] .hero-seal{filter:invert(84%) sepia(32%) saturate(650%) hue-rotate(355deg) brightness(96%)}
+body[data-palette="gold"] .folio{border-block-color:rgba(226,192,120,.24)}
+body[data-palette="gold"] .index-leaf,body[data-palette="gold"] .entry-leaf{border-right-color:rgba(226,192,120,.18)}
+body[data-palette="gold"] .index-leaf h2,body[data-palette="gold"] .entry-leaf h3{color:#e2a06c}
+body[data-palette="gold"] .index-leaf button[aria-pressed=true]{background:#c94b34;color:#fff7e8}
+body[data-palette="gold"] .headword span,body[data-palette="gold"] .entry-leaf a,body[data-palette="gold"] .entry-leaf .source-note,body[data-palette="gold"] .lineage{color:#a89f8b}
+body[data-palette="gold"] .lineage{border-block-color:rgba(226,192,120,.18)}
+body[data-palette="gold"] .lineage span.active{color:#f0c678}
+body[data-palette="gold"] .passages{border-block-color:rgba(226,192,120,.20)}
+body[data-palette="gold"] .passages button{color:#a89f8b}
+body[data-palette="gold"] .passages button[aria-pressed=true]{color:#f0c678;box-shadow:inset 0 -2px #e2c078}
+body[data-palette="gold"] .parts button,body[data-palette="gold"] .bone-toggle{background:rgba(24,27,25,.8);border-color:rgba(226,192,120,.28);color:#d7ccb4}
+body[data-palette="gold"] .parts button[aria-pressed=true]{background:#c94b34;border-color:#c94b34;color:#fff7e8}
+body[data-palette="gold"] .bone-toggle[aria-pressed=true]{background:#e2c078;border-color:#e2c078;color:#141615}
+body[data-palette="gold"] .action{border-color:rgba(226,192,120,.45);color:#f0d9a8}
+body[data-palette="gold"] .bar input,body[data-palette="gold"] .inspector input{accent-color:#e2c078}
+body[data-palette="gold"] .studio-heading p,body[data-palette="gold"] .material-rail p,body[data-palette="gold"] .canvas-caption,body[data-palette="gold"] .canvas-footer,body[data-palette="gold"] .desk-note,body[data-palette="gold"] .inspector>p,body[data-palette="gold"] .inspector .panel-note,body[data-palette="gold"] .theme-presets span{color:#a69d88}
+body[data-palette="gold"] .poem-preview{color:#f0d9a8}
+body[data-palette="gold"] .material-rail .keys button{border-color:rgba(226,192,120,.24);color:#efe4cc}
+body[data-palette="gold"] .material-rail .keys button:hover{background:rgba(226,192,120,.14);border-color:#e2c078}
+body[data-palette="gold"] #painting{outline-color:rgba(226,192,120,.28);background:#121514}
+body[data-palette="gold"] .inspector{border-left-color:rgba(226,192,120,.20)}
+body[data-palette="gold"] .control-title{color:#e6dcc6}
+body[data-palette="gold"] .segmented{border-color:rgba(226,192,120,.30);background:rgba(22,25,24,.8)}
+body[data-palette="gold"] .segmented button{border-right-color:rgba(226,192,120,.20);color:#c9bea6}
+body[data-palette="gold"] .segmented button:hover:not(:disabled){background:rgba(226,192,120,.14);color:#fff7e8}
+body[data-palette="gold"] .segmented button[aria-pressed=true]{background:#e2c078;color:#141615}
+body[data-palette="gold"] .layer-controls button{border-color:rgba(226,192,120,.32)}
+body[data-palette="gold"] .inspector #remove{color:#e66b55}
+body[data-palette="gold"] .studio-actions{border-top-color:rgba(226,192,120,.22)}
+body[data-palette="gold"] .studio-actions .save-tool{background:#c94b34;color:#fff7e8}
+body[data-palette="gold"] dialog{background:#181b19;color:#ece3cf;border-color:rgba(226,192,120,.35)}
+body[data-palette="gold"] .prologue{background:radial-gradient(ellipse at 50% 45%,#1b1e1c 0%,#0b0d0c 100%)}
+body[data-palette="gold"] .prologue-copy p{color:#f3e1b7;text-shadow:0 0 32px rgba(226,192,120,.32)}
+body[data-palette="gold"] .prologue-copy small,body[data-palette="gold"] #skipPrologue{color:#b6a98b}
+/* Blue-Green Landscape (千里青绿) */
+body[data-palette="jade"]{background:radial-gradient(ellipse at 50% 20%,#f1ece0 0%,#e2ded0 100%);color:#1b3330}
+body[data-palette="jade"] header{border-bottom-color:rgba(36,92,86,.26)}
+body[data-palette="jade"] .palette-switch button[aria-pressed=true],body[data-palette="jade"] .segmented button[aria-pressed=true],body[data-palette="jade"] .studio-actions .save-tool{background:#1f5853;color:#f7f4eb}
+body[data-palette="jade"] .bone-toggle[aria-pressed=true]{background:#1f5853;border-color:#1f5853;color:#f7f4eb}
+body[data-palette="jade"] .parts button[aria-pressed=true],body[data-palette="jade"] .index-leaf button[aria-pressed=true]{background:#b6452e;border-color:#b6452e;color:#fff7e8}
+body[data-palette="jade"] .matrix button:hover{border-color:#1f5853;color:#1f5853;box-shadow:0 16px 34px rgba(31,88,83,.18)}
+body[data-palette="jade"] #painting{background:#ede8da;outline-color:rgba(31,88,83,.32)}
+body[data-palette="jade"] .prologue{background:radial-gradient(ellipse at 50% 45%,#eef0e6 0%,#d7dfd8 100%)}
+</style>
+<header><strong>一笔之间</strong><div class="palette-switch" id="paletteSwitch" role="group" aria-label="画境设色"><button type="button" data-palette="gold" aria-pressed="true">玄金</button><button type="button" data-palette="jade" aria-pressed="false">青绿</button><button type="button" data-palette="ink" aria-pressed="false">水墨</button></div><button id="replayPrologue" class="ui-button" aria-label="重看序幕" title="重看序幕" style="font-size:13px;letter-spacing:.12em;padding:0 10px">序幕</button><button id="back" class="ui-button" aria-label="返回首页" title="返回首页" hidden><svg class="ui-icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5 7 12l7 7M7 12h13"/></svg></button><button id="view" class="ui-button" aria-label="查看画卷" title="查看画卷" hidden><svg class="ui-icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4v16M19 4v16M5 6h14M5 18h14M9 10h6m-6 4h4"/></svg><span id="viewCount" aria-hidden="true"></span></button><button id="about" class="ui-button" aria-label="作品说明" title="作品说明" ><svg class="ui-icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 11v6m0-10h.01M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0Z"/></svg></button></header>
+<section id="prologue" class="prologue" aria-label="文明字脉序幕"><canvas id="prologueCanvas" aria-hidden="true"></canvas><div class="prologue-copy"><p id="prologueLine">先民观物取象，刻画为文</p><small id="prologueSub">甲骨 · 金文 · 小篆 · 隶书 · 楷书</small></div><button id="skipPrologue" type="button">跳过序幕</button></section>
+<canvas id="ambientInk" aria-hidden="true"></canvas>
+<main id="home"><canvas id="homeInkCanvas" class="home-ink-canvas" aria-hidden="true"></canvas><img id="heroSeal" class="hero-seal" alt="" aria-hidden="true"><div class="intro"><div class="title-lockup"><h1>一笔之间</h1><span class="title-seal" aria-hidden="true">墨韵</span></div><p>从一字，生万象。</p><p class="hint" id="homeHint">悬停字目窥篆骨，点字拆解入画境</p><button class="action" id="look"><svg class="ui-icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1v14"/></svg>翻开字书</button></div><nav class="matrix" id="matrix" aria-label="字阵字目"></nav></main>
+<main id="detail" hidden><div class="folio">
+<nav class="index-leaf" aria-label="字书目录"><h2>字目</h2><div id="choices"></div></nav>
+<article class="entry-leaf"><div class="headword"><b id="letter"></b><span id="reading"></span></div><h3>释义</h3><p id="meaning"></p><h3>构形</h3><p id="structure"></p><div class="lineage" id="lineage" aria-label="文明字脉"><span>观象取形</span><i>→</i><span>小篆立骨</span><i>→</i><span>楷书传世</span><i>→</i><span>水墨再生</span></div><p id="interpretation" class="source-note">字形与释读参照现有字书资料。</p><a id="citation" target="_blank" rel="noopener"></a></article>
+<section class="moving-leaf" aria-label="动态字解"><canvas id="frames" aria-label="单字粒子演绎"></canvas><div class="passages" aria-label="定位演变阶段"><button>识字</button><button>析形</button><button>取象</button><button>成景</button></div><div class="deconstruct-bar" aria-label="拆字析笔与字骨"><div class="parts" id="parts" role="group" aria-label="析笔构件"></div><button id="boneToggle" class="bone-toggle" type="button" aria-pressed="true">字骨透视</button></div><p id="gloss"></p></section>
+</div><div class="bar"><button id="play" class="ui-button" aria-label="暂停" title="暂停"><svg class="ui-icon play-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 11 7-11 7Z"/></svg><svg class="ui-icon pause-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5v14m6-14v14"/></svg></button><input id="seek" type="range" min="0" max="8000" value="0" aria-label="动画进度"><output id="time"></output><button id="replay" class="ui-button" aria-label="重播" title="重播" ><svg class="ui-icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button><button class="action" id="add"><svg class="ui-icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>加入画卷</button></div></main>
+<main id="scrollPage" hidden>
+<div class="studio-heading"><div><h1>经营一卷山水</h1><p>疏处可走马，密处不透风。让墨色有轻重，让山水有远近。</p></div><button id="more" class="action">返回字书</button></div>
+<div class="studio"><aside class="material-rail"><h2>字材</h2><p>点击添景<br>拖入定位</p><div class="keys" id="keyboard" aria-label="画卷字材"></div></aside>
+<section class="canvas-desk" aria-label="画卷工作区"><div class="canvas-caption"><span>山水画卷</span><span id="poemPreview" class="poem-preview"></span><div class="caption-actions"><button id="revealGlyphs" type="button" aria-pressed="false">显字 · 画中有字</button><button id="observe">收起选框 · 观画</button></div></div><canvas id="painting" width="2000" height="900" aria-label="组合水墨画卷"></canvas><div class="canvas-footer"><span id="count" aria-live="polite"></span><div class="theme-presets"><span>意境示范</span><button type="button" data-theme="rain">空山新雨</button><button type="button" data-theme="boat">孤舟江月</button><button type="button" data-theme="forest">深林独行</button></div></div><p class="desk-note">点选景物后调墨；拖动移动，拖角缩放。画中景字会自动匹配题画诗句。</p></section>
+<aside class="inspector" aria-label="常驻景物调节面板"><h2 id="selectionTitle">调墨与布景</h2><p id="selectionHint" aria-live="polite"></p>
+
+<div class="control-group"><span class="control-title">墨分五色</span><div class="segmented" id="inkTones" role="group" aria-label="墨分五色"><button type="button" data-ink="100">焦</button><button type="button" data-ink="82">浓</button><button type="button" data-ink="64">重</button><button type="button" data-ink="42">淡</button><button type="button" data-ink="22">清</button></div></div>
+<div class="control-group"><span class="control-title">三远景深</span><div class="segmented" id="depthModes" role="group" aria-label="三远景深"><button type="button" data-depth="far">远景</button><button type="button" data-depth="mid">中景</button><button type="button" data-depth="near">近景</button></div></div>
+<label>景物尺寸<input id="size" type="range" min="8" max="95" value="40"><output id="sizeValue">40%</output></label>
+<label>笔意皴法<input id="grain" type="range" min="35" max="240" value="100"><output>100%</output></label>
+<label>旋转角度<input id="angle" type="range" min="-180" max="180"><output></output><button class="ui-button" type="button" data-reset="angle" aria-label="重置旋转角度" title="重置旋转角度"><svg class="ui-icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button></label>
+<div class="layer-controls" role="group" aria-label="景物顺序"><button id="layerBack" type="button"><svg class="ui-icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m5 10 7-5 7 5-7 5-7-5Zm0 5 7 5 7-5"/></svg>后移一层</button><button id="layerFront" type="button"><svg class="ui-icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7-5 7 5-7 5-7-5Zm0 5 7 5 7-5"/></svg>前移一层</button></div><button id="remove"><svg class="ui-icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5m4-5v5"/></svg>删除选中景物</button><p class="panel-note">墨分焦浓重淡清，景分远近有层次；拖动画中角标可缩放，观画时可收起选框。</p></aside></div>
+<div class="studio-actions"><div><button id="undo" disabled>撤销</button><button id="redo" disabled>恢复</button><button id="clearScroll">清空画卷</button></div><button id="save" class="save-tool">保存画卷</button></div></main><div id="toast" role="status" aria-live="polite"><span></span><button id="toastGo" type="button">去看看</button></div><dialog id="info"><h2>一笔之间</h2><p>在首页字阵中悬停可窥篆形本意，点击任意汉字即可进入拆字与水墨演变；点「加入画卷」收集景物。在画卷里以墨分五色与三远景深布景，系统会依画中字材自动题诗、钤印。</p><p>字书释义参照许慎《说文解字》。篆形取自全字库《说文解字》字型，已转为本地粒子采样；后续水墨变化为作品演绎。<a href="https://github.com/AlienKevin/lianzi#小篆" target="_blank" rel="noopener">字形来源</a></p><button class="ui-button dialog-close" aria-label="关闭作品说明" title="关闭作品说明" onclick="info.close()"><svg class="ui-icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button></dialog><script src="ink/base.js"></script><script src="seal.js"></script><script src="opening-ink.js?v=1"></script><script src="prologue.js?v=7"></script><script src="app.js"></script><script src="青玉山印.js"></script><script src="成卷.js"></script></html>
